@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict r3BVOQEXioBBWc18agnkCwxnikHvCSNgKOsnYvKceVMVZ81CtWg00Y4tjf8uMJW
+\restrict OKv8p3khf9EHqEnvA9ybZld27rcu13P0xZhEuoIhtn9h6G5y3lFNU5ueRPRUdAl
 
 -- Dumped from database version 19.0 (Debian 19.0-2.pgdg13+1)
 -- Dumped by pg_dump version 19.0 (Debian 19.0-2.pgdg13+1)
@@ -75,12 +75,12 @@ ALTER TABLE public.match_stats OWNER TO postgres;
 --
 
 CREATE TABLE public.players (
-    price numeric NOT NULL,
+    price integer NOT NULL,
     name text NOT NULL,
-    "position" text NOT NULL,
     team_id integer,
-    status boolean NOT NULL,
-    player_id integer NOT NULL
+    status text NOT NULL,
+    player_id integer NOT NULL,
+    "position" integer NOT NULL
 );
 
 
@@ -126,7 +126,7 @@ COPY public.match_stats (fixture_id, player_id, goals, assists, points, minutes,
 -- Data for Name: players; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.players (price, name, "position", team_id, status, player_id) FROM stdin;
+COPY public.players (price, name, team_id, status, player_id, "position") FROM stdin;
 \.
 
 
@@ -230,5 +230,5 @@ ALTER TABLE ONLY public.players
 -- PostgreSQL database dump complete
 --
 
-\unrestrict r3BVOQEXioBBWc18agnkCwxnikHvCSNgKOsnYvKceVMVZ81CtWg00Y4tjf8uMJW
+\unrestrict OKv8p3khf9EHqEnvA9ybZld27rcu13P0xZhEuoIhtn9h6G5y3lFNU5ueRPRUdAl
 
