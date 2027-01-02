@@ -1,0 +1,9 @@
+--Calculates the average points of a player based on the past 5 matches
+WITH average_points AS (SELECT kickoff, points, minutes, player_id, ROW_NUMBER() OVER (PARTITION BY player_id ORDER BY kickoff DESC) AS player_point FROM match_stats JOIN fixtures ON match_stats.fixture_id = fixtures.fixture_id WHERE home_score IS NOT NULL) SELECT avg(points), player_id FROM average_points WHERE player_point <= 5 GROUP BY player_id 
+
+
+--Calculates the average points of a player based on the past 5 matches, and then ranks them(alongside their name) from the highest to lowest(descending order)
+WITH average_points AS (SELECT kickoff, points, minutes, player_id, ROW_NUMBER() OVER (PARTITION BY player_id ORDER BY kickoff DESC) AS player_point FROM match_stats JOIN fixtures ON match_stats.fixture_id = fixtures.fixture_id WHERE home_score IS NOT NULL) SELECT average_points.player_id, players.name,  avg(avera
+ge_points.points) AS average FROM average_points JOIN players ON average_points.player_id = players.player_
+id WHERE player_point <= 5 GROUP BY average_points.player_id, players.name ORDER BY average;
+fpl=# WITH average_points AS (SELECT kickoff, points, minutes, player_id, ROW_NUMBER() OVER (PARTITION BY player_id ORDER BY kickoff DESC) AS player_point FROM match_stats JOIN fixtures ON match_stats.fixture_id = fixtures.fixture_id WHERE home_score IS NOT NULL) SELECT average_points.player_id, players.name,  avg(average_points.points) AS average FROM average_points JOIN players ON average_points.player_id = players.player_id WHERE player_point <= 5 GROUP BY average_points.player_id, players.name ORDER BY average DESC;
